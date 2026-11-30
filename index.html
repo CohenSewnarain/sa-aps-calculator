@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA University APS Calculator (NSC & IEB)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SA University APS Calculator</h1>
+            <p>Select your NSC (CAPS) or IEB subjects and enter your marks to calculate your APS and check university degree eligibility.</p>
+        </header>
+
+        <main>
+            <form id="aps-form">
+                <!-- Home Language -->
+                <div class="subject-row">
+                    <select id="hl-subject" class="subject-select" required>
+                        <option value="English HL" selected>English Home Language (NSC/IEB)</option>
+                        <option value="Afrikaans HL">Afrikaans Home Language (NSC/IEB)</option>
+                        <option value="isiZulu HL">isiZulu Home Language (NSC/IEB)</option>
+                        <option value="isiXhosa HL">isiXhosa Home Language (NSC/IEB)</option>
+                        <option value="Sepedi HL">Sepedi Home Language (NSC/IEB)</option>
+                        <option value="Setswana HL">Setswana Home Language (NSC/IEB)</option>
+                        <option value="Sesotho HL">Sesotho Home Language (NSC/IEB)</option>
+                        <option value="Xitsonga HL">Xitsonga Home Language (NSC/IEB)</option>
+                        <option value="siSwati HL">siSwati Home Language (NSC/IEB)</option>
+                        <option value="Tshivenda HL">Tshivenda Home Language (NSC/IEB)</option>
+                        <option value="isiNdebele HL">isiNdebele Home Language (NSC/IEB)</option>
+                        <option value="SASL HL">South African Sign Language HL (NSC/IEB)</option>
+                    </select>
+                    <input type="number" id="hl" min="0" max="100" placeholder="Mark %" required>
+                </div>
+
+                <!-- First Additional Language -->
+                <div class="subject-row">
+                    <select id="fal-subject" class="subject-select" required>
+                        <option value="Afrikaans FAL" selected>Afrikaans First Additional (NSC/IEB)</option>
+                        <option value="English FAL">English First Additional (NSC/IEB)</option>
+                        <option value="isiZulu FAL">isiZulu First Additional (NSC/IEB)</option>
+                        <option value="isiXhosa FAL">isiXhosa First Additional (NSC/IEB)</option>
+                        <option value="Sepedi FAL">Sepedi First Additional (NSC/IEB)</option>
+                        <option value="Setswana FAL">Setswana First Additional (NSC/IEB)</option>
+                        <option value="Sesotho FAL">Sesotho First Additional (NSC/IEB)</option>
+                        <option value="Xitsonga FAL">Xitsonga First Additional (NSC/IEB)</option>
+                        <option value="siSwati FAL">siSwati First Additional (NSC/IEB)</option>
+                        <option value="Tshivenda FAL">Tshivenda First Additional (NSC/IEB)</option>
+                        <option value="isiNdebele FAL">isiNdebele First Additional (NSC/IEB)</option>
+                        <option value="SASL FAL">South African Sign Language FAL (NSC/IEB)</option>
+                    </select>
+                    <input type="number" id="fal" min="0" max="100" placeholder="Mark %" required>
+                </div>
+
+                <!-- Mathematics -->
+                <div class="subject-row">
+                    <select id="math-type" class="subject-select" required>
+                        <option value="math" selected>Mathematics (NSC/IEB)</option>
+                        <option value="lit">Mathematical Literacy (NSC/IEB)</option>
+                        <option value="tech">Technical Mathematics (NSC)</option>
+                    </select>
+                    <input type="number" id="math" min="0" max="100" placeholder="Mark %" required>
+                </div>
+
+                <!-- Life Orientation -->
+                <div class="subject-row">
+                    <div class="fixed-subject">Life Orientation (NSC/IEB)</div>
+                    <input type="number" id="lo" min="0" max="100" placeholder="Mark %" required>
+                </div>
+
+                <!-- Choice Subject 1 -->
+                <div class="subject-row">
+                    <select id="sub5-name" class="subject-select choice-dropdown" required></select>
+                    <input type="number" id="sub5" min="0" max="100" placeholder="Mark %" required>
+                </div>
+
+                <!-- Choice Subject 2 -->
+                <div class="subject-row">
+                    <select id="sub6-name" class="subject-select choice-dropdown" required></select>
+                    <input type="number" id="sub6" min="0" max="100" placeholder="Mark %" required>
+                </div>
+
+                <!-- Choice Subject 3 -->
+                <div class="subject-row">
+                    <select id="sub7-name" class="subject-select choice-dropdown" required></select>
+                    <input type="number" id="sub7" min="0" max="100" placeholder="Mark %" required>
+                </div>
+
+                <!-- Dynamic Additional Subjects Container -->
+                <div id="extra-subjects-container"></div>
+
+                <button type="button" id="add-extra-btn" class="secondary-btn">+ Add Additional Subject</button>
+                <button type="submit" class="calc-btn">Calculate My APS & Check Qualification</button>
+            </form>
+
+            <section id="results" class="results-section hidden">
+                <h2>Your Estimated University Scores</h2>
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>UP / UJ / Standard</h3>
+                        <p class="score" id="standard-score">0 / 42</p>
+                        <p class="note">Best 6 subjects (Excludes Life Orientation)</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Wits University</h3>
+                        <p class="score" id="wits-score">0</p>
+                        <p class="note">Includes Wits English/Maths bonus + LO points</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>UCT (FPS Out of 600)</h3>
+                        <p class="score" id="uct-score">0 / 600</p>
+                        <p class="note">Sum of best 6 subject percentages (excl. LO)</p>
+                    </div>
+                </div>
+
+                <div class="eligibility-box" id="eligibility-box">
+                    <h3>University Degree Qualification Breakdown</h3>
+                    <div id="university-breakdown"></div>
+                </div>
+            </section>
+
+                        <!-- Share Button -->
+            <div id="share-box" class="share-box hidden">
+                <button type="button" id="share-btn" class="share-btn">📋 Copy & Share My Results</button>
+                <p id="share-feedback" class="share-feedback"></p>
+            </div>
+
+            <!-- SEO & AdSense Content Guide -->
+            <section class="info-guide">
+                <h2>How South African Universities Calculate Your APS</h2>
+                <p>Unlike a single national score, top South African universities use different formulas to calculate your Admission Point Score (APS) from your NSC or IEB matric results.</p>
+
+                <h3>1. Standard 42-Point Scale (UP, UJ, NWU & Others)</h3>
+                <p>Universities like the University of Pretoria (UP) and the University of Johannesburg (UJ) convert your best six 20-credit subjects into levels from 1 to 7 (80%+ = 7, 70–79% = 6, 60–69% = 5) and exclude Life Orientation, giving a maximum score of 42.</p>
+
+                <h3>2. Wits University Composite APS</h3>
+                <p>Wits calculates points across all seven subjects, including Life Orientation (4 points for 60%+). Wits also awards bonus points for English and Core Mathematics—giving 9 points for 80–89% and 10 points for 90% and above.</p>
+
+                <h3>3. UCT Faculty Points Score (FPS)</h3>
+                <p>The University of Cape Town (UCT) adds your actual percentages for your best six subjects (excluding Life Orientation) to produce a Faculty Points Score out of 600, using specific bands for Guaranteed and Possible admission.</p>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
